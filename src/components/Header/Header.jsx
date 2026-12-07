@@ -4,7 +4,7 @@ import Navigation from "./Navigation";
 
 const MainHeader = () => {
   return (
-    <header className="flex border-b border-slate-800 bg-white p-1 justify-between items-center">
+    <header className="relative z-50 flex border-b border-slate-800 bg-white p-1 justify-between items-center">
       <div className="flex gap-3 items-center w-full">
         <Link href="/">
           <Image
