@@ -12,7 +12,7 @@ export const navLinks = [
     title: "ORDERING",
     children: [
       { title: "HOW TO ORDER", link: "/ordering" },
-      { title: "DELIVERY INFO", link: "/delivery-info" },
+      { title: "DELIVERY INFO", link: "/delivery" },
     ],
   },
   { title: "ABOUT", link: "/about" },
