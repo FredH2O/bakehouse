@@ -15,5 +15,5 @@ export const navLinks = [
       { title: "DELIVERY INFO", link: "/delivery-info" },
     ],
   },
-  { title: "ABOUT US", link: "/about-us" },
+  { title: "ABOUT", link: "/about" },
 ];

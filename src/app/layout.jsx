@@ -1,8 +1,13 @@
 import Footer from "@/components/Footer/Footer";
 import "./globals.css";
 import MainHeader from "@/components/Header/Header";
-import { Poppins, Pacifico, Modak } from "next/font/google";
+import { Poppins, Pacifico, Modak, Dancing_Script } from "next/font/google";
 import Particles from "@/components/Particles";
+
+const dancingScript = Dancing_Script({
+  subsets: ["latin"],
+  variable: "--font-signature",
+});
 
 const modak = Modak({
   subsets: ["latin"],
@@ -52,7 +57,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en-IE"
-      className={`${poppins.variable} ${pacifico.variable} ${modak.variable}`}
+      className={`${poppins.variable} ${pacifico.variable} ${modak.variable} ${dancingScript.variable}`}
     >
       <body
         className={`relative font-poppins bg-gradient-to-br to-rose-200 from-pink-100 text-zinc-600 accent-rose-500 flex flex-col min-h-screen`}
