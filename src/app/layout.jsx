@@ -31,18 +31,18 @@ const dancingScript = Dancing_Script({
 });
 
 // SEO Metadata
-const siteUrl = "https://leks-bakehouse.vercel.app";
+const siteUrl = "https://bakehouse-project.vercel.app";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "Leks Bakehouse | Homemade Cakes & Desserts",
-    template: "%s | Leks Bakehouse",
+    default: "Bakehouse | Homemade Cakes & Desserts",
+    template: "%s | Bakehouse",
   },
 
   description:
-    "Discover homemade cakes and delicious treats from Leks Bakehouse in Lucan, Dublin.",
+    "Discover a little sweetness in every moment with Bakehouse. Explore our collection of cakes and freshly made desserts.",
 
   icons: {
     icon: "/favicon.ico",
@@ -53,11 +53,11 @@ export const metadata = {
   manifest: "/site.webmanifest",
 
   openGraph: {
-    title: "Leks Bakehouse | Homemade Cakes & Desserts",
+    title: "Bakehouse | Homemade Cakes & Desserts",
     description:
-      "Delicious homemade cakes and treats, made with love in Lucan, Dublin.",
+      "Explore a collection of delicious cakes and desserts, freshly made with care.",
     url: siteUrl,
-    siteName: "Leks Bakehouse",
+    siteName: "Bakehouse",
     locale: "en_IE",
     type: "website",
     images: [
@@ -65,7 +65,7 @@ export const metadata = {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Leks Bakehouse - Homemade Cakes & Desserts",
+        alt: "Bakehouse | Homemade Cakes & Desserts",
       },
     ],
   },
@@ -96,7 +96,7 @@ export default function RootLayout({ children }) {
         </div>
 
         {/* Website content */}
-        <div className="relative z-10 flex flex-col">
+        <div className="relative z-10 flex min-h-screen flex-1 flex-col">
           <MainHeader />
 
           <main className="flex-1">{children}</main>

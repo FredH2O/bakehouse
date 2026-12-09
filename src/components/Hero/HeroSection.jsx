@@ -1,54 +1,66 @@
 "use client";
-import React from "react";
-import { motion } from "framer-motion";
+
 import Image from "next/image";
+import Link from "next/link";
+import { motion } from "framer-motion";
 
 const HeroSection = () => {
   return (
-    <section className="relative py-10 flex flex-col xl:flex-row items-center justify-evenly min-h-screen px-6 lg:px-20 bg-gradient-to-br from-pink-100 to-rose-200">
-      {/* Left Side - Text */}
-      <motion.div
-        className="max-w-2xl text-center xl:text-left"
-        initial={{ opacity: 0, x: -50 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-      >
-        <h1 className="text-5xl font-bold text-rose-700 sm:text-7xl">
-          Sweet & Buttery <span className="text-pink-500">Indulgence</span>
-        </h1>
-        <p className="mt-4 text-lg text-gray-700">
-          Experience the rich, buttery crunch of our handcrafted{" "}
-          <span className="font-semibold text-rose-600">Silvanas </span>
-          and the delicate layers of{" "}
-          <span className="font-semibold text-pink-600">Sans Rival</span>, made
-          with love and the finest ingredients.
-        </p>
+    <section className="relative flex min-h-screen items-center overflow-hidden">
+      {/* Background image */}
+      <Image
+        src="/images/hero-desserts.jpg"
+        alt="A selection of freshly prepared cakes and desserts"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
 
-        <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center xl:justify-start">
-          <a
-            href="mailto:leksbakehouse@gmail.com"
-            className="px-6 py-3 bg-rose-500 text-white rounded-lg font-semibold shadow-lg hover:bg-rose-600 transition text-center"
-          >
-            Order Now
-          </a>
-        </div>
-      </motion.div>
+      {/* Image overlay */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
 
-      <motion.div
-        className="mt-10 xl:mt-0"
-        initial={{ opacity: 0, x: 50 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
-      >
-        <Image
-          src="/images/owner.jpg"
-          width={500}
-          height={500}
-          alt="Owner"
-          className="rounded-xl shadow-lg"
-          priority
-        />
-      </motion.div>
+      {/* Hero content */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-28 pb-16 lg:px-12">
+        <motion.div
+          className="max-w-3xl text-white"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+        >
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.35em] text-rose-200">
+            A Little Something Sweet
+          </p>
+
+          <h1 className="text-5xl font-bold leading-tight sm:text-6xl lg:text-8xl">
+            Made to Be
+            <span className="block font-pacifico font-normal text-rose-300">
+              Savoured.
+            </span>
+          </h1>
+
+          <p className="mt-7 max-w-xl text-base leading-8 text-white/85 sm:text-lg">
+            Discover a collection of delightful cakes and desserts, thoughtfully
+            prepared for life's sweetest moments.
+          </p>
+
+          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+            <Link
+              href="/cake-prices"
+              className="rounded-full bg-rose-500 px-8 py-4 text-center font-semibold text-white shadow-lg transition duration-300 hover:bg-rose-600"
+            >
+              Explore Our Desserts
+            </Link>
+
+            <Link
+              href="/how-to-order"
+              className="rounded-full border border-white/70 px-8 py-4 text-center font-semibold text-white transition duration-300 hover:bg-white hover:text-zinc-900"
+            >
+              How to Order
+            </Link>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 };
