@@ -1,23 +1,15 @@
-import Footer from "@/components/Footer/Footer";
 import "./globals.css";
+
+import Footer from "@/components/Footer/Footer";
 import MainHeader from "@/components/Header/Header";
-import { Poppins, Pacifico, Modak, Dancing_Script } from "next/font/google";
 import Particles from "@/components/Particles";
 
-const dancingScript = Dancing_Script({
-  subsets: ["latin"],
-  variable: "--font-signature",
-});
+import { Poppins, Pacifico, Modak, Dancing_Script } from "next/font/google";
 
-const modak = Modak({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-modak",
-});
-
+// Fonts
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-poppins",
 });
 
@@ -27,27 +19,53 @@ const pacifico = Pacifico({
   variable: "--font-pacifico",
 });
 
+const modak = Modak({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-modak",
+});
+
+const dancingScript = Dancing_Script({
+  subsets: ["latin"],
+  variable: "--font-signature",
+});
+
+// SEO Metadata
+const siteUrl = "https://leks-bakehouse.vercel.app";
+
 export const metadata = {
-  metadataBase: new URL("https://leks-bakehouse.vercel.app"),
-  title: "Lek's Bakehouse",
-  description: "Freshly made cakes and treats.",
+  metadataBase: new URL(siteUrl),
+
+  title: {
+    default: "Leks Bakehouse | Homemade Cakes & Desserts",
+    template: "%s | Leks Bakehouse",
+  },
+
+  description:
+    "Discover homemade cakes and delicious treats from Leks Bakehouse in Lucan, Dublin.",
+
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon-32x32.png",
     apple: "/apple-touch-icon.png",
   },
+
   manifest: "/site.webmanifest",
+
   openGraph: {
-    title: "Lek's Bakehouse - Freshly Made Desserts",
-    description: "Delicious homemade cakes and treats.",
-    url: "https://leks-bakehouse.vercel.app", // Replace with your real website URL,
-    siteName: "Lek's Bakehouse",
+    title: "Leks Bakehouse | Homemade Cakes & Desserts",
+    description:
+      "Delicious homemade cakes and treats, made with love in Lucan, Dublin.",
+    url: siteUrl,
+    siteName: "Leks Bakehouse",
+    locale: "en_IE",
+    type: "website",
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Lek's Bakehouse - Delicious Treats",
+        alt: "Leks Bakehouse - Homemade Cakes & Desserts",
       },
     ],
   },
@@ -59,25 +77,32 @@ export default function RootLayout({ children }) {
       lang="en-IE"
       className={`${poppins.variable} ${pacifico.variable} ${modak.variable} ${dancingScript.variable}`}
     >
-      <body
-        className={`relative font-poppins bg-gradient-to-br to-rose-200 from-pink-100 text-zinc-600 accent-rose-500 flex flex-col min-h-screen`}
-      >
-        {/* black shade 20 */}
-        <div className="absolute bg-black opacity-20 -z-10 inset-0">
+      <body className="relative isolate flex min-h-screen flex-col bg-gradient-to-br from-pink-100 to-rose-200 font-poppins text-zinc-600">
+        {/* Decorative background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black/10"
+        >
           <Particles
             particleColors={["#ffffff", "#ffffff"]}
-            particleCount={500}
+            particleCount={120}
             particleSpread={10}
             speed={0.1}
             particleBaseSize={100}
-            moveParticlesOnHover={true}
+            moveParticlesOnHover={false}
             alphaParticles={false}
             disableRotation={false}
           />
         </div>
-        <MainHeader />
-        <main className="flex-1">{children}</main>
-        <Footer />
+
+        {/* Website content */}
+        <div className="relative z-10 flex flex-col">
+          <MainHeader />
+
+          <main className="flex-1">{children}</main>
+
+          <Footer />
+        </div>
       </body>
     </html>
   );

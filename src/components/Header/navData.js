@@ -5,7 +5,7 @@ export const navLinks = [
     children: [
       { title: "GALLERY", link: "/gallery" },
       { title: "OUR DESSERTS", link: "/desserts" },
-      { title: "CAKE PRICES", link: "/prices" },
+      { title: "CAKE PRICES", link: "/cake-prices" },
     ],
   },
   {

@@ -1,14 +1,14 @@
-import AboutSection from "@/components/About/AboutSection";
-import MainCounter from "@/components/CountUp/MainCounter";
 import HeroSection from "@/components/Hero/HeroSection";
+import AboutSection from "@/components/About/AboutSection";
 import LoyaltyCard from "@/components/LoyaltyCard/LoyaltyCard";
-import Map from "@/components/Map/Map";
+import MainCounter from "@/components/CountUp/MainCounter";
 import OrderNowSection from "@/components/OrderNowSection/OrderNowSection";
+import Map from "@/components/Map/Map";
 import Review from "@/components/Reviews/Review";
 
 export default function Home() {
   return (
-    <div className="">
+    <>
       <HeroSection />
       <AboutSection />
       <LoyaltyCard />
@@ -16,6 +16,6 @@ export default function Home() {
       <OrderNowSection />
       <Map />
       <Review />
-    </div>
+    </>
   );
 }
