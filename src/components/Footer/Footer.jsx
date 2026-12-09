@@ -1,84 +1,110 @@
 import { FaFacebook, FaInstagram, FaCheck } from "react-icons/fa";
 
-const certified = [
-  "Certified HACCP 1, 2, and 3",
-  "Allergen Awareness",
-  "HSE Registered",
+const certifications = [
+  "HACCP 1, 2 & 3",
+  "ALLERGEN AWARENESS",
+  "HSE REGISTERED",
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-zinc-100 border-t border-slate-600 text-zinc-700 text-center py-8 mt-10">
-      <div className="container mx-auto space-y-3 text-sm px-6 max-w-4xl">
-        {/* Business Name */}
-        <div>
-          <h2 className="text-xl text-zinc-900 font-pacifico">
-            Lek's Bakehouse
-          </h2>
-          <p className="text-sm mt-1 italic">
-            "Homemade cakes & desserts in Dublin."
-          </p>
-        </div>
+    <footer className="bg-zinc-100 border-t border-zinc-200 text-zinc-700 mt-10">
+      <div className="container mx-auto max-w-6xl px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+          {/* Brand */}
+          <div className="space-y-4">
+            <div className="leading-none">
+              <h2 className="text-3xl font-pacifico text-zinc-900">Leks</h2>
+              <p className="text-2xl font-bold tracking-wider uppercase">
+                bakehouse
+              </p>
+              <p className="text-xs tracking-[0.4em] uppercase mt-1">Dublin</p>
+            </div>
 
-        {/* Contact & Location */}
-        <div className="">
-          <p className="text-zinc-600">📍 Based in Lucan Village</p>
-          <a
-            href="mailto:leksbakehouse@gmail.com"
-            className="text-zinc-600 hover:text-blue-500"
-          >
-            ✉️ leksbakehouse@gmail.com
-          </a>
-        </div>
+            <p className="italic text-sm text-zinc-600 leading-relaxed">
+              "Sweet Creation Worth Celebrating"
+            </p>
+          </div>
 
-        {/* Opening Hours */}
-        <div className="">
-          <p className="font-medium text-zinc-800">⌚ Open Hours</p>
-          <p className="text-sm text-zinc-600">Mon - Sat: 9AM - 6PM</p>
-          <p className="text-sm text-zinc-600">Sun: Closed </p>
-        </div>
+          {/* Certifications */}
+          <div className="space-y-4">
+            <h3 className="font-semibold text-zinc-900 uppercase tracking-wider text-sm">
+              Our Standards
+            </h3>
 
-        <div>
-          <ul className="flex md:flex-row flex-col md:gap-3 gap-2 justify-center">
-            {certified.map((title, index) => (
-              <li
-                key={index}
-                className="flex justify-center items-center gap-1 text-sm"
+            <ul className="space-y-3">
+              {certifications.map((title) => (
+                <li
+                  key={title}
+                  className="flex items-center justify-center md:justify-start gap-2 text-sm"
+                >
+                  <FaCheck className="text-green-600 shrink-0" />
+                  {title}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="space-y-4">
+            <h3 className="font-semibold text-zinc-900 uppercase tracking-wider text-sm">
+              Get in Touch
+            </h3>
+
+            <div className="space-y-3 text-sm text-zinc-600">
+              <p>
+                2 Sarsfield Terrace, Lower Main Street, Lucan, Dublin, Co.
+                Dublin, K78 X721
+              </p>
+
+              <a
+                href="mailto:leksbakehouse@gmail.com"
+                className="block hover:text-pink-600 transition-colors"
               >
-                <FaCheck className="text-green-600" />
-                {title}
-              </li>
-            ))}
-          </ul>
+                leksbakehouse@gmail.com
+              </a>
+
+              <a
+                href="tel:+353833604333"
+                className="block hover:text-pink-600 transition-colors"
+              >
+                +353 83 360 4333
+              </a>
+            </div>
+          </div>
         </div>
 
-        {/* Social Media Links */}
-        <div className="flex justify-center gap-6">
-          <a
-            href="https://www.facebook.com/profile.php?id=61556922004415"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-zinc-700 hover:text-blue-500 transition"
-          >
-            <FaFacebook size={22} className="text-blue-500" />
-            <span className="font-medium">Facebook</span>
-          </a>
+        {/* Social Media */}
+        <div className="border-t border-zinc-200 mt-10 pt-8 flex flex-col items-center gap-5">
+          <h3 className="font-semibold text-zinc-900">Follow us:</h3>
 
-          <a
-            href="https://www.instagram.com/_leksbakehouse"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-zinc-700 hover:text-pink-500 transition"
-          >
-            <FaInstagram size={22} className="text-pink-500" />
-            <span className="font-medium">Instagram</span>
-          </a>
+          <div className="flex flex-col sm:flex-row items-center gap-5">
+            <a
+              href="https://www.facebook.com/profile.php?id=61556922004415"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-blue-600 transition-colors"
+            >
+              <FaFacebook size={20} />
+              <span className="text-sm font-medium">Leks Bakehouse</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/_leksbakehouse"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-pink-600 transition-colors"
+            >
+              <FaInstagram size={20} />
+              <span className="text-sm font-medium">@leksbakehouse</span>
+            </a>
+          </div>
         </div>
 
         {/* Copyright */}
-        <div>
+        <div className="border-t border-zinc-200 mt-8 pt-6 text-center">
           <p className="text-xs text-zinc-500">
-            © {new Date().getFullYear()} Lek's Bakehouse. All rights reserved.
+            © {new Date().getFullYear()} Leks Bakehouse. All rights reserved.
           </p>
         </div>
       </div>
