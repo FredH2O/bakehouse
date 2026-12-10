@@ -23,7 +23,7 @@ const MainHeader = () => {
             fill
             priority
             sizes="48px"
-            className="object-contain"
+            className="object-contain rounded-full"
           />
         </div>
 

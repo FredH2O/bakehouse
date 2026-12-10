@@ -1,5 +1,5 @@
 import HeroSection from "@/components/Hero/HeroSection";
-import AboutSection from "@/components/About/AboutSection";
+import AboutSection from "@/components/OurStory/OurStorySection";
 import LoyaltyCard from "@/components/LoyaltyCard/LoyaltyCard";
 import MainCounter from "@/components/CountUp/MainCounter";
 import OrderNowSection from "@/components/OrderNowSection/OrderNowSection";

@@ -45,7 +45,7 @@ const HeroSection = () => {
             </Link>
 
             <Link
-              href="/how-to-order"
+              href="/ordering"
               className="border-b border-[#702D3C]/40 pb-1 text-sm font-semibold text-[#702D3C] transition hover:border-[#702D3C]"
             >
               How to Order ↗
