@@ -1,51 +1,55 @@
-# Lek's Bakehouse Website
+# Bakehouse Website
 
-This is a professional website for **Lek's Bakehouse**, an artisan dessert business. The website showcases the bakery's offerings, highlights its expertise, and provides a way for customers to get in touch.
+A professional website for a local bakehouse, designed to showcase its cakes, desserts, flavours and pricing while giving customers an easy way to explore its offerings.
 
 ## Tech Stack
 
-- **Next.js** - Framework for building a fast and scalable React web application.
-- **Tailwind CSS** - Utility-first CSS framework for styling.
-- **Vercel** - Hosting and deployment platform.
-- **React Icons** - For adding scalable vector icons.
-- **Form Handling (Planned)** - Likely using Formspree, Resend API, or Zapier for customer inquiries.
+- **Next.js** – React framework for building the website.
+- **React** – For building reusable UI components.
+- **JavaScript** – Main programming language.
+- **Tailwind CSS** – For responsive styling and layouts.
+- **Vercel** – Hosting and deployment platform.
 
 ## Getting Started
 
-To run the project locally, follow these steps:
+To run the project locally:
 
 1. Clone the repository:
+
    ```bash
-   git clone https://github.com/yourusername/leks-bakehouse.git
-   cd leks-bakehouse
+   git clone https://github.com/FredH2O/bakehouse.git
    ```
 
-2. Install dependencies:
+2. Navigate into the project:
+
+   ```bash
+   cd bakehouse
+   ```
+
+3. Install dependencies:
+
    ```bash
    npm install
    ```
 
-3. Start the development server:
+4. Start the development server:
+
    ```bash
    npm run dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser to view the website.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Deployment
 
-The website is deployed on **Vercel** for seamless performance and scalability. Any updates pushed to the main branch will automatically trigger a new deployment.
+The website is deployed using **Vercel**. Updates pushed to the main GitHub branch automatically trigger a new deployment.
 
-## Future Enhancements
+## Development & Learning
 
-- Implement a contact form for customer inquiries.
-- Add a gallery section to showcase the bakery's best work.
-- Optimize SEO for better visibility.
+This project is also part of my ongoing journey as a web developer. I've used AI tools, including ChatGPT, as a learning assistant to help understand concepts, explore solutions, troubleshoot issues and improve my development skills.
 
-## Contributing
-
-This project is currently private and managed by the developer. If you have suggestions or feedback, feel free to reach out.
+The goal is not just to build a website, but to keep learning, improving and becoming a better developer through hands-on experience.
 
 ---
 
-Built with ❤️ for Lek's Bakehouse.
+Built with care using Next.js, React and Tailwind CSS.
