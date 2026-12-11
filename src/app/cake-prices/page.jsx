@@ -8,7 +8,7 @@ const cakes = [
   { flavour: "Classic", six: "€65", eight: "€90" },
   { flavour: "Ube", six: "€65", eight: "€95" },
   { flavour: "Mango", six: "€70", eight: "€95" },
-  { flavour: "Coco Pandan", six: "€65", eight: "€95" },
+  { flavour: "Coco Pandan", six: "€65", eight: null },
   { flavour: "Coffee", six: "€65", eight: "€110" },
   { flavour: "Choco", six: "€70", eight: "€95" },
   { flavour: "Hazelnut", six: "€90", eight: null },
