@@ -1,86 +1,86 @@
 [
   {
     "id": 1,
-    "name": "Ube Sansrival",
+    "name": "Ube Sans Rival",
     "price": "",
     "image": "/gallery/cake1.jpg",
-    "description": "A decadent Filipino dessert made with layers of crunchy cashew, creamy buttercream, and infused with rich ube flavor."
+    "description": "Delicate layers of crisp cashew meringue, smooth buttercream and rich Filipino ube flavour."
   },
   {
     "id": 2,
-    "name": "Sylvanas Cookies",
+    "name": "Silvanas",
     "price": "",
     "image": "/gallery/cake2.jpg",
-    "description": "Crisp and buttery frozen cashew-meringue cookies filled with luscious buttercream, a classic Filipino treat."
+    "description": "Crisp cashew meringue sandwich cookies filled with creamy buttercream and coated in delicate crumbs."
   },
   {
     "id": 3,
-    "name": "Pistachio Sansrival",
+    "name": "Pistachio Sans Rival",
     "price": "",
     "image": "/gallery/cake3.jpg",
-    "description": "A luxurious layered cake made with pistachio, silky buttercream, and a nutty crunch in every bite."
+    "description": "A delicate combination of crunchy meringue layers, velvety buttercream and rich pistachio."
   },
   {
     "id": 4,
-    "name": "Birthday Cake",
+    "name": "Pink Celebration Cake",
     "price": "",
     "image": "/gallery/cake4.jpg",
-    "description": "Custom-made just as requested—pretty in pink and perfect for the birthday girl! 💕🎂"
+    "description": "A charming pink celebration cake with elegant details, perfect for life's sweetest occasions."
   },
   {
     "id": 5,
-    "name": "Birthday Cake",
+    "name": "Ube Macapuno Cake",
     "price": "",
     "image": "/gallery/cake5.jpg",
-    "description": "Happy 2nd Birthday, Romy! Celebrating with an amazing Ube Macapuno Ice Cream-themed Cake! 🎂🍦💜"
+    "description": "Inspired by Filipino flavours, combining fragrant ube, creamy frosting and sweet macapuno."
   },
   {
     "id": 6,
-    "name": "Birthday Cake",
+    "name": "Floral Chocolate Cake",
     "price": "",
     "image": "/gallery/cake6.jpg",
-    "description": "Crafted a special birthday cake: sugar paste flowers, rich chocolate base, and smooth ganache and a custom cake topper by @createddyti. Thank you for your order! 🌸🌷"
+    "description": "A rich chocolate cake finished with smooth ganache and delicate handcrafted sugar flowers."
   },
   {
     "id": 7,
-    "name": "Birthday Cake",
+    "name": "Strawberry Cream Cake",
     "price": "",
     "image": "/gallery/cake7.jpg",
-    "description": "Minimalist on the outside, bursting with strawberry goodness on the inside! 🍓🎂"
+    "description": "A minimalist celebration cake filled with sweet strawberry flavour and creamy goodness."
   },
   {
     "id": 8,
-    "name": "Wedding Cake",
+    "name": "Elegant Wedding Cake",
     "price": "",
     "image": "/gallery/cake8.jpg",
-    "description": "Love is the sweetest ingredient. ❤️🎂 Congratulations to the newlyweds! 🥂"
+    "description": "A timeless centrepiece designed to bring a touch of elegance to life's most memorable celebrations."
   },
   {
     "id": 9,
-    "name": "Coffee Sansrival",
+    "name": "Coffee Sans Rival",
     "price": "",
     "image": "/gallery/cake9.jpg",
-    "description": "Celebrate sweet moments with our Coffee Sans Rival!"
+    "description": "Crisp cashew meringue layered with smooth coffee-infused buttercream for a rich, balanced finish."
   },
   {
     "id": 10,
-    "name": "Caramel Cake",
+    "name": "Classic Caramel Cake",
     "price": "",
     "image": "/gallery/cake10.jpg",
-    "description": "Made with love for my brother’s birthday—his favorite caramel cake! Wishing you the sweetest day! 🎂💛"
+    "description": "A comforting classic featuring soft cake layers and rich, buttery caramel flavours."
   },
   {
     "id": 11,
-    "name": "Christening Cake",
+    "name": "Ube Macapuno Celebration Cake",
     "price": "",
     "image": "/gallery/cake11.jpg",
-    "description": "Soft hues, rich flavors 💜 Minimalist Ube Macapuno Cake designed to celebrate life’s precious milestones."
+    "description": "A beautifully understated cake featuring vibrant ube flavours and sweet macapuno, perfect for special milestones."
   },
   {
     "id": 12,
-    "name": "Birthday Cake",
+    "name": "Custom Portrait Cake",
     "price": "",
     "image": "/gallery/cake12.jpg",
-    "description": "Celebrating my favorite artist’s birthday with a special cake! His recent portrait paintings are printed on this buttercream and toffee crunch delight."
+    "description": "A personalised buttercream creation featuring printed artwork and a delicious toffee crunch finish."
   }
 ]
