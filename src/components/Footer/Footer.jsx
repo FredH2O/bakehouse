@@ -8,7 +8,7 @@ const standards = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#faf7f2] border-t border-[#e9dfd5] text-[#38312c] mt-10">
+    <footer className="bg-[#faf7f2] border-t-8 border-[#e9dfd5] text-[#38312c]">
       <div className="container mx-auto max-w-6xl px-6 py-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
           {/* BRAND */}
