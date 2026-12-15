@@ -1,22 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Truck, MapPin, Clock, House, ArrowRight, Info } from "lucide-react";
+import {
+  Truck,
+  Package,
+  ShoppingBag,
+  ArrowRight,
+  Heart,
+  Clock,
+} from "lucide-react";
 import Link from "next/link";
-
-const deliveryRates = [
-  { distance: "Lucan area", price: 15, local: true },
-  { distance: "6–10 km", price: 20 },
-  { distance: "11–15 km", price: 25 },
-  { distance: "16–20 km", price: 30 },
-  { distance: "21–25 km", price: 35 },
-  { distance: "26–30 km", price: 40 },
-];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 25 },
   visible: { opacity: 1, y: 0 },
 };
+
+const deliveryOptions = [
+  {
+    icon: Truck,
+    title: "Local Delivery",
+    description:
+      "Enjoy your favourite treats delivered straight to your doorstep. Get in touch to discuss delivery availability.",
+    label: "At your doorstep",
+  },
+  {
+    icon: Package,
+    title: "Special Orders",
+    description:
+      "Planning something special? Let us know your occasion and we'll help arrange the perfect order.",
+    label: "Made for your moments",
+  },
+  {
+    icon: ShoppingBag,
+    title: "Collection",
+    description:
+      "Prefer to pick up your treats? Arrange a convenient collection time when placing your order.",
+    label: "Pick up with ease",
+  },
+];
 
 export default function DeliveryPage() {
   return (
@@ -35,26 +57,26 @@ export default function DeliveryPage() {
           </span>
 
           <h1 className="font-serif text-4xl md:text-6xl leading-tight">
-            Freshly Baked,
+            A Little Sweetness,
             <span className="block italic text-[#a77b54]">
               Delivered with Love.
             </span>
           </h1>
 
           <p className="text-[#756b63] leading-8 text-base md:text-lg max-w-2xl mx-auto">
-            Enjoy your LEKSBAKEHOUSE treats from the comfort of your home.
-            Whether you choose delivery or collection, we're looking forward to
-            making something special for you.
+            From everyday indulgences to unforgettable celebrations, we're here
+            to make every order a little more special. Choose delivery or
+            arrange a collection at your convenience.
           </p>
 
           <div className="inline-flex items-center gap-2 rounded-full bg-[#eee6dc] px-5 py-3 text-sm text-[#806044]">
-            <Truck size={18} />
-            Weekend delivery available
+            <Heart size={17} />
+            Freshly made, thoughtfully prepared
           </div>
         </motion.div>
       </section>
 
-      {/* DELIVERY RATES */}
+      {/* DELIVERY OPTIONS */}
       <section className="bg-white py-20 px-6 md:py-28">
         <div className="max-w-6xl mx-auto">
           <motion.div
@@ -66,15 +88,16 @@ export default function DeliveryPage() {
             className="text-center mb-14"
           >
             <span className="uppercase tracking-[0.3em] text-sm text-[#a77b54]">
-              Delivered to your door
+              Made Easy for You
             </span>
 
             <h2 className="font-serif text-3xl md:text-5xl mt-4">
-              Our Delivery Rates
+              How Would You Like Your Treats?
             </h2>
 
-            <p className="text-[#756b63] mt-4">
-              Delivery charges are based on your distance from Lucan Village.
+            <p className="text-[#756b63] mt-4 max-w-xl mx-auto leading-7">
+              However you choose to enjoy them, we'll make sure your order
+              receives the care and attention it deserves.
             </p>
           </motion.div>
 
@@ -84,52 +107,51 @@ export default function DeliveryPage() {
             viewport={{ once: true }}
             variants={{
               visible: {
-                transition: { staggerChildren: 0.1 },
+                transition: { staggerChildren: 0.12 },
               },
             }}
-            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+            className="grid md:grid-cols-3 gap-6"
           >
-            {deliveryRates.map((rate) => (
-              <motion.div
-                key={rate.distance}
-                variants={fadeUp}
-                transition={{ duration: 0.5 }}
-                className={`rounded-2xl p-7 border ${
-                  rate.local
-                    ? "bg-[#eee6dc] border-[#d6b99b]"
-                    : "bg-[#faf7f2] border-[#eee6dc]"
-                }`}
-              >
-                <div className="flex items-center justify-between mb-5">
-                  <MapPin size={21} className="text-[#a77b54]" />
+            {deliveryOptions.map((option) => {
+              const Icon = option.icon;
 
-                  {rate.local && (
-                    <span className="text-xs uppercase tracking-wider text-[#a77b54] font-semibold">
-                      Local area
-                    </span>
-                  )}
-                </div>
+              return (
+                <motion.div
+                  key={option.title}
+                  variants={fadeUp}
+                  transition={{ duration: 0.5 }}
+                  className="group rounded-2xl p-8 border border-[#eee6dc] bg-[#faf7f2] hover:bg-[#eee6dc] hover:border-[#d6b99b] transition-all duration-300"
+                >
+                  <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center mb-7 group-hover:scale-110 transition-transform duration-300">
+                    <Icon size={25} className="text-[#a77b54]" />
+                  </div>
 
-                <p className="text-[#756b63] text-sm">{rate.distance}</p>
+                  <span className="text-xs uppercase tracking-wider text-[#a77b54]">
+                    {option.label}
+                  </span>
 
-                <h3 className="font-serif text-4xl mt-2">€{rate.price}</h3>
-              </motion.div>
-            ))}
+                  <h3 className="font-serif text-2xl mt-3 mb-4">
+                    {option.title}
+                  </h3>
+
+                  <p className="text-[#756b63] leading-7 text-sm">
+                    {option.description}
+                  </p>
+                </motion.div>
+              );
+            })}
           </motion.div>
 
           {/* DELIVERY NOTE */}
-          <div className="max-w-3xl mx-auto mt-10 flex gap-4 items-start bg-[#faf7f2] rounded-xl p-5">
-            <Info size={21} className="text-[#a77b54] shrink-0 mt-1" />
+          <div className="max-w-3xl mx-auto mt-10 flex gap-4 items-start bg-[#faf7f2] rounded-xl p-6">
+            <Clock size={21} className="text-[#a77b54] shrink-0 mt-1" />
 
             <p className="text-sm leading-7 text-[#756b63]">
-              Delivery fees exclude toll charges. Additional charges may apply
-              depending on your exact location and route.
+              Delivery availability, collection arrangements and any associated
+              charges can be discussed when placing your order. We recommend
+              arranging ahead of special occasions.
             </p>
           </div>
-
-          <p className="text-center text-sm text-[#a77b54] mt-8">
-            Saturday & Sunday delivery
-          </p>
         </div>
       </section>
 
@@ -145,72 +167,82 @@ export default function DeliveryPage() {
             className="space-y-6"
           >
             <span className="uppercase tracking-[0.3em] text-sm text-[#a77b54]">
-              Prefer to collect?
+              A Personal Touch
             </span>
 
             <h2 className="font-serif text-4xl md:text-5xl leading-tight">
-              A Little Pick-Up,
-              <span className="block italic text-[#a77b54]">
-                A Lot of Love.
-              </span>
+              Pick Up Something
+              <span className="block italic text-[#a77b54]">Wonderful.</span>
             </h2>
 
             <p className="leading-8 text-[#756b63]">
-              You're welcome to collect your order directly from our home-based
-              kitchen in Lucan.
+              Sometimes the sweetest part is picking up something freshly made.
+              Arrange a collection time with us when placing your order and
+              we'll have everything prepared with care.
             </p>
 
             <div className="flex gap-4 items-start">
-              <Clock className="text-[#a77b54] shrink-0 mt-1" size={22} />
-              <div>
-                <h3 className="font-semibold">Collection Days</h3>
-                <p className="text-[#756b63] mt-1">Monday – Sunday</p>
-              </div>
-            </div>
+              <ShoppingBag className="text-[#a77b54] shrink-0 mt-1" size={22} />
 
-            <div className="flex gap-4 items-start">
-              <House className="text-[#a77b54] shrink-0 mt-1" size={22} />
               <div>
-                <h3 className="font-semibold">Weekend Collection</h3>
-                <p className="text-[#756b63] mt-1">
-                  Saturdays & Sundays: 8:00 AM – 12:00 PM only.
+                <h3 className="font-semibold">Easy Collection</h3>
+
+                <p className="text-[#756b63] mt-1 leading-7">
+                  Coordinate a convenient collection time directly when
+                  ordering.
                 </p>
               </div>
             </div>
 
-            <p className="text-sm leading-7 text-[#756b63]">
-              For weekday collections, please contact us in advance to arrange a
-              suitable time.
-            </p>
+            <div className="flex gap-4 items-start">
+              <Heart className="text-[#a77b54] shrink-0 mt-1" size={22} />
+
+              <div>
+                <h3 className="font-semibold">Made with Care</h3>
+
+                <p className="text-[#756b63] mt-1 leading-7">
+                  Every order is carefully prepared and packaged ready for you
+                  to enjoy.
+                </p>
+              </div>
+            </div>
+
+            <Link
+              href="/how-to-order"
+              className="inline-flex items-center gap-2 text-[#a77b54] font-medium hover:gap-4 transition-all duration-300 pt-3"
+            >
+              Learn How to Order
+              <ArrowRight size={18} />
+            </Link>
           </motion.div>
 
-          {/* COLLECTION LOCATION CARD */}
+          {/* COLLECTION IMAGE */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="bg-[#eee6dc] rounded-3xl p-8 md:p-12 text-center space-y-6"
+            className="relative"
           >
-            <div className="mx-auto w-16 h-16 rounded-full bg-white flex items-center justify-center">
-              <MapPin size={28} className="text-[#a77b54]" />
+            <div className="rounded-3xl overflow-hidden aspect-[4/5]">
+              <img
+                src="/images/collection.jpg"
+                alt="Beautifully packaged artisan bakery treats"
+                className="w-full h-full object-cover"
+              />
             </div>
 
-            <h3 className="font-serif text-3xl">Find Us in Lucan</h3>
+            <div className="absolute -bottom-6 -left-4 md:-left-8 bg-white rounded-2xl shadow-lg p-5 md:p-7 max-w-[220px]">
+              <Heart size={22} className="text-[#a77b54] mb-3" />
 
-            <p className="text-[#756b63] leading-7">
-              Simply search LEKSBAKEHOUSE on Google Maps for easy directions.
-            </p>
+              <p className="font-serif text-xl italic">
+                A little box of happiness.
+              </p>
 
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=LEKSBAKEHOUSE"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#a77b54] text-white rounded-full px-7 py-3 hover:bg-[#896341] transition-colors"
-            >
-              Get Directions
-              <ArrowRight size={17} />
-            </a>
+              <p className="text-xs text-[#756b63] mt-2">
+                Prepared with love, just for you.
+              </p>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -224,6 +256,10 @@ export default function DeliveryPage() {
           transition={{ duration: 0.6 }}
           className="max-w-2xl mx-auto space-y-6"
         >
+          <span className="uppercase tracking-[0.3em] text-sm text-[#a77b54]">
+            Your Sweet Moment Awaits
+          </span>
+
           <h2 className="font-serif text-3xl md:text-5xl">
             Something Special
             <span className="block italic text-[#a77b54]">
@@ -232,11 +268,12 @@ export default function DeliveryPage() {
           </h2>
 
           <p className="text-[#756b63] leading-8">
-            We look forward to baking something special for you!
+            From beautiful celebration cakes to little everyday indulgences,
+            let's make your next occasion sweeter.
           </p>
 
           <Link
-            href="/how-to-order"
+            href="/ordering"
             className="inline-flex items-center gap-2 bg-[#a77b54] text-white rounded-full px-8 py-4 hover:bg-[#896341] transition-colors"
           >
             How to Order

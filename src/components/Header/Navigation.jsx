@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import BurgerMenu from "./BurgerMenu";
 import { X } from "lucide-react";
 import Link from "next/link";
@@ -9,86 +10,97 @@ import { navLinks } from "./navData";
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const toggleMenu = () => {
     setIsMenuOpen((prev) => !prev);
   };
+
   const closeMenu = () => {
     setIsMenuOpen(false);
   };
 
   return (
-    <nav className="mr-5">
+    <>
+      {/* Hamburger Button */}
       <BurgerMenu handleClick={toggleMenu} />
 
-      {isMenuOpen && (
-        <div
-          onClick={closeMenu}
-          className="fixed inset-0 z-20 bg-black/50 transition-opacity duration-300 lg:hidden"
-        ></div>
-      )}
-      {/* mobile nav here */}
-      <div
-        className={`fixed lg:hidden h-full top-0 left-0 px-20 py-10 bg-slate-800 border-r z-30 border-sky-200 transition-transform duration-150 ${
-          isMenuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <button
-          className="absolute top-5 right-5 text-white"
-          onClick={closeMenu}
-        >
-          <X />
-        </button>
+      {/* Mobile Navigation - Portal */}
+      {mounted &&
+        createPortal(
+          <div
+            className={`fixed inset-0 z-[100] w-screen h-dvh overflow-y-auto bg-slate-800/95 backdrop-blur-lg lg:hidden
+              transition-transform duration-300 ease-in-out
+              ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
+          >
+            {/* Close Button */}
+            <button
+              type="button"
+              className="absolute top-6 right-6 z-10 text-white"
+              onClick={closeMenu}
+              aria-label="Close menu"
+            >
+              <X size={28} />
+            </button>
 
-        <ul className="flex flex-col gap-3">
-          {navLinks.map((navigation) => (
-            <li key={navigation.title}>
-              {navigation.children ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOpenDropdown((current) =>
-                        current === navigation.title ? null : navigation.title,
-                      )
-                    }
-                    aria-expanded={openDropdown === navigation.title}
-                    className="w-full text-center py-2 px-3 text-white"
-                  >
-                    {navigation.title} ↓
-                  </button>
+            {/* Mobile Links */}
+            <ul className="flex min-h-dvh flex-col items-center justify-center gap-6 px-6 py-20">
+              {navLinks.map((navigation) => (
+                <li key={navigation.title}>
+                  {navigation.children ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenDropdown((current) =>
+                            current === navigation.title
+                              ? null
+                              : navigation.title,
+                          )
+                        }
+                        aria-expanded={openDropdown === navigation.title}
+                        className="py-2 text-xl text-white"
+                      >
+                        {navigation.title} ↓
+                      </button>
 
-                  {openDropdown === navigation.title && (
-                    <ul className="flex flex-col gap-2 mt-2">
-                      {navigation.children.map((child) => (
-                        <li key={child.title}>
-                          <Link
-                            href={child.link}
-                            onClick={closeMenu}
-                            className="block text-center py-2 text-slate-300 hover:text-white"
-                          >
-                            {child.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                      {openDropdown === navigation.title && (
+                        <ul className="mt-3 flex flex-col items-center gap-3">
+                          {navigation.children.map((child) => (
+                            <li key={child.title}>
+                              <Link
+                                href={child.link}
+                                onClick={closeMenu}
+                                className="text-base text-slate-300 hover:text-white"
+                              >
+                                {child.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  ) : (
+                    <Link
+                      href={navigation.link}
+                      onClick={closeMenu}
+                      className="block py-2 text-xl text-white hover:text-rose-300"
+                    >
+                      {navigation.title}
+                    </Link>
                   )}
-                </>
-              ) : (
-                <Link
-                  href={navigation.link}
-                  onClick={closeMenu}
-                  className="block text-center py-2 px-3 text-white"
-                >
-                  {navigation.title}
-                </Link>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
+                </li>
+              ))}
+            </ul>
+          </div>,
+          document.body,
+        )}
 
-      {/* desktop navigation */}
+      {/* Desktop Navigation */}
       <ul className="hidden lg:flex items-center gap-8 xl:gap-10">
         {navLinks.map((navigation) => (
           <li key={navigation.title} className="relative">
@@ -132,7 +144,7 @@ const Navigation = () => {
           </li>
         ))}
       </ul>
-    </nav>
+    </>
   );
 };
 
