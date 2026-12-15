@@ -24,7 +24,7 @@ export default function CakePricesPage() {
   const selectedPrice = selectedCake[selectedSize];
 
   return (
-    <main className="min-h-screen bg-[#FAF6F1] px-5 py-16 sm:px-8">
+    <main className="min-h-screen bg-[#FAF6F1] px-5 py-40 sm:px-8">
       {/* Page heading */}
       <div className="mx-auto mb-16 max-w-3xl text-center">
         <p className="mb-4 text-xs tracking-[0.35em] text-rose-500">
@@ -101,6 +101,7 @@ export default function CakePricesPage() {
                   key={cake.flavour}
                   onClick={() => {
                     setSelectedFlavour(cake.flavour);
+                    // checks if cake is null/falsy value then return six
                     if (!cake.eight) {
                       setSelectedSize("six");
                     }
@@ -175,6 +176,13 @@ export default function CakePricesPage() {
               {selectedPrice}
             </p>
           </div>
+          <p className="mt-6 text-center text-xs leading-6 text-zinc-500">
+            Please note that prices may occasionally change due to fluctuations
+            in ingredient and material costs. Should any price adjustments
+            affect your order, we'll always contact you beforehand for your
+            approval. You'll have the option to proceed with the updated price
+            or cancel your order.
+          </p>
         </div>
       </section>
       <SilvanasSection />
