@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Chocolate Fudge Cake",
+    "description": "Rich chocolate sponge with smooth fudge icing.",
+    "price": 32
+  },
+  {
+    "id": 2,
+    "name": "Lemon Drizzle Cake",
+    "description": "Light lemon sponge with a sweet citrus glaze.",
+    "price": 26
+  },
+  {
+    "id": 3,
+    "name": "Victoria Sponge",
+    "description": "Vanilla sponge layered with jam and fresh cream.",
+    "price": 28
+  }
+]
