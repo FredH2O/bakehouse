@@ -1,20 +1,50 @@
 [
   {
     "id": 1,
-    "name": "Chocolate Fudge Cake",
-    "description": "Rich chocolate sponge with smooth fudge icing.",
-    "price": 32
+    "name": "Basque Cheesecake",
+    "description": "Creamy baked cheesecake with a caramelised top.",
+    "serves": "Serves 6-8",
+    "price": 34,
+    "image": "/images/desserts/basque-cheesecake.jpg"
   },
   {
     "id": 2,
-    "name": "Lemon Drizzle Cake",
-    "description": "Light lemon sponge with a sweet citrus glaze.",
-    "price": 26
+    "name": "Lemon Tart",
+    "description": "Crisp pastry filled with smooth, tangy lemon curd.",
+    "serves": "Serves 6-8",
+    "price": 30,
+    "image": "/images/desserts/lemon-tart.jpg"
   },
   {
     "id": 3,
-    "name": "Victoria Sponge",
-    "description": "Vanilla sponge layered with jam and fresh cream.",
-    "price": 28
+    "name": "Tiramisu",
+    "description": "Espresso-soaked sponge layered with mascarpone cream.",
+    "serves": "Serves 8-10",
+    "price": 36,
+    "image": "/images/desserts/tiramisu.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Berry Pavlova",
+    "description": "Crisp meringue, soft cream and fresh seasonal berries.",
+    "serves": "Serves 6-8",
+    "price": 32,
+    "image": "/images/desserts/berry-pavlova.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Chocolate Mousse Cups",
+    "description": "Rich chocolate mousse finished with whipped cream.",
+    "serves": "Box of 6",
+    "price": 24,
+    "image": "/images/desserts/chocolate-mousse-cups.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Vanilla Panna Cotta",
+    "description": "Silky vanilla cream served with a berry topping.",
+    "serves": "Box of 6",
+    "price": 24,
+    "image": "/images/desserts/vanilla-panna-cotta.jpg"
   }
 ]
