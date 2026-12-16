@@ -58,40 +58,45 @@ export default function DessertsPage() {
 
         {!loading && !error && (
           <>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {desserts.map((dessert) => (
-                <article
-                  key={dessert.id}
-                  className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm"
-                >
+            {desserts.map((dessert, index) => (
+              <article
+                key={dessert.id}
+                className="grid items-center gap-8 border-t border-stone-300 py-10 last:border-b md:grid-cols-2 md:gap-14 md:py-14"
+              >
+                <div className={index % 2 === 1 ? "md:order-2" : "md:order-1"}>
                   <Image
                     src={dessert.image}
                     alt={dessert.name}
-                    width={600}
-                    height={400}
-                    className="h-56 w-full object-cover"
+                    width={800}
+                    height={600}
+                    className="h-72 w-full object-cover sm:h-80 rounded-sm"
                   />
+                </div>
 
-                  <div className="flex flex-1 flex-col p-6">
-                    <h2 className="font-serif text-2xl text-stone-900">
-                      {dessert.name}
-                    </h2>
+                <div className={index % 2 === 1 ? "md:order-1" : "md:order-2"}>
+                  <p className="text-sm font-semibold tracking-widest text-red-800">
+                    0{index + 1}
+                  </p>
 
-                    <p className="mt-2 text-sm text-stone-600">
-                      {dessert.description}
-                    </p>
+                  <h2 className="mt-3 font-serif text-3xl text-stone-900 sm:text-4xl">
+                    {dessert.name}
+                  </h2>
 
-                    <p className="mt-3 text-sm font-medium text-stone-500">
+                  <p className="mt-4 max-w-md leading-7 text-stone-600">
+                    {dessert.description}
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+                    <p className="font-medium text-stone-500">
                       {dessert.serves}
                     </p>
-
-                    <p className="mt-auto pt-5 font-semibold text-stone-900">
+                    <p className="font-semibold text-stone-900">
                       From €{dessert.price}
                     </p>
                   </div>
-                </article>
-              ))}
-            </div>
+                </div>
+              </article>
+            ))}
 
             <div className="mt-14 text-center">
               <p className="text-stone-600">
