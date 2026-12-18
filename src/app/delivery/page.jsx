@@ -208,7 +208,7 @@ export default function DeliveryPage() {
             </div>
 
             <Link
-              href="/how-to-order"
+              href="/ordering"
               className="inline-flex items-center gap-2 text-[#a77b54] font-medium hover:gap-4 transition-all duration-300 pt-3"
             >
               Learn How to Order

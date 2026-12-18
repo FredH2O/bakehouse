@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
 const cards = [
   {
     title: "Birthdays",
@@ -66,9 +69,17 @@ export default function OccasionsSection() {
 
         {/* CTA */}
         <div className="mt-12 text-center">
-          <button className="rounded-full bg-rose-500 px-8 py-3 text-sm font-medium text-white transition hover:bg-rose-600">
+          <Link
+            href="/ordering"
+            className="group rounded-full bg-rose-500 px-8 py-3 text-sm font-medium text-white transition hover:bg-rose-600 inline-flex justify-center items-center"
+          >
             Explore Our Collection
-          </button>
+            <ArrowRight
+              size={18}
+              color="white"
+              className="ml-2 transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </Link>{" "}
         </div>
       </div>
     </section>
