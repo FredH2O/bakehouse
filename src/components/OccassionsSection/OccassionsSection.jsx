@@ -6,16 +6,19 @@ const cards = [
     title: "Birthdays",
     description: "Make their special day even sweeter with a beautiful cake.",
     image: "/images/birthday.jpg",
+    href: "/cake-prices",
   },
   {
     title: "Celebrations",
     description: "Something special for life's most memorable moments.",
     image: "/images/celebration.jpg",
+    href: "/cake-prices",
   },
   {
     title: "Gifting",
     description: "Share a little sweetness with someone you love.",
     image: "/images/gifting.jpg",
+    href: "/desserts",
   },
 ];
 
@@ -42,8 +45,9 @@ export default function OccasionsSection() {
         {/* Cards */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {cards.map((card) => (
-            <div
+            <Link
               key={card.title}
+              href={card.href}
               className="group overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-lg"
             >
               <div className="overflow-hidden">
@@ -63,7 +67,7 @@ export default function OccasionsSection() {
                   {card.description}
                 </p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
